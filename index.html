@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenGrains • Société de céréales</title>
+  <!-- Font Awesome pour les icônes (optionnel mais apporte du style) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #c79b22;
+      color: #c4a12f;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- TYPOGRAPHIE & COULEURS ---------- */
+    :root {
+      --gold: #e2ca5e;
+      --gold-light: #f3e9b0;
+      --dark: #e0c262;
+      --beige: #9e9c37;
+      --blé: #dacb4a;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      color: var(--dark);
+    }
+
+    h2 {
+      font-size: 2rem;
+      border-bottom: 3px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 8px;
+      margin-bottom: 30px;
+    }
+
+    .text-gold {
+      color: var(--gold);
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid var(--gold-light);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--gold);
+      font-size: 2.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      background: linear-gradient(145deg, #fcf9f2, #f3ecdb);
+      padding: 60px 0 50px;
+      margin-bottom: 40px;
+      border-radius: 0 0 40px 40px;
+      box-shadow: inset 0 -6px 12px rgba(212, 161, 62, 0.06);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #3f3a31;
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      background: var(--gold);
+      color: white;
+      padding: 14px 38px;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(212, 161, 62, 0.3);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #b8892e;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(212, 161, 62, 0.4);
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: var(--blé);
+      border-radius: 60px 60px 60px 0;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 5rem;
+      color: #a5833a;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.04);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 30% 40%, #f3e8cf 0%, #decfa8 100%);
+    }
+
+    .hero-image i {
+      filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.08));
+    }
+
+    /* ---------- SECTION : NOS CÉRÉALES ---------- */
+    .section {
+      padding: 30px 0 50px;
+    }
+
+    .cereal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .cereal-card {
+      background: white;
+      border-radius: 30px;
+      padding: 28px 18px 22px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+      transition: 0.25s ease;
+      border: 1px solid #f0e9db;
+    }
+
+    .cereal-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+      border-color: var(--gold-light);
+    }
+
+    .cereal-icon {
+      font-size: 3.6rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .cereal-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .cereal-card p {
+      color: #5b5547;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #5f4a1e;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ---------- ENGAGEMENT ---------- */
+    .engagement {
+      background: var(--beige);
+      border-radius: 48px;
+      padding: 50px 40px;
+      margin: 30px 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      border: 1px solid #eee5d3;
+    }
+
+    .eng-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .eng-item i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      width: 50px;
+      text-align: center;
+    }
+
+    /* ---------- À PROPOS (courte) ---------- */
+    .about-box {
+      background: white;
+      border-radius: 40px;
+      padding: 40px 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      border: 1px solid #efe8da;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      margin: 20px 0 30px;
+    }
+
+    .about-text {
+      flex: 2 1 280px;
+    }
+
+    .about-text h2 {
+      border-bottom: none;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .about-text p {
+      color: #3f3a31;
+    }
+
+    .about-stats {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--gold-light);
+      padding: 24px 28px;
+      border-radius: 40px;
+      text-align: center;
+    }
+
+    .stat {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #4f462f;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #2d2a24;
+      color: #d6cfbf;
+      margin-top: 50px;
+      padding: 40px 0 20px;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-col h4 {
+      color: #f3e6cb;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #bcb3a0;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #403a31;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9c937f;
+    }
+
+    .footer-social i {
+      font-size: 1.6rem;
+      margin-right: 16px;
+      color: #bcb3a0;
+      transition: 0.2s;
+    }
+
+    .footer-social i:hover {
+      color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-image {
+        font-size: 3.8rem;
+        padding: 20px;
+        min-height: 140px;
+      }
+      .about-box {
+        padding: 28px 20px;
+      }
+      .engagement {
+        padding: 30px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">
+        <i class="fas fa-seedling"></i> 
+        <span>Golden<span class="text-gold">Grains</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#">Nos céréales</a>
+        <a href="#">Engagements</a>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>L'essence <br/>des <span class="text-gold">céréales</span></h1>
+        <p>Depuis 1982, nous cultivons l'excellence pour vous offrir des céréales d'exception, du champ jusqu'à votre assiette.</p>
+        <a href="#" class="btn"><i class="fas fa-arrow-right" style="margin-right: 10px;"></i>Découvrir</a>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-wheat-awn"></i>
+        <i class="fas fa-seedling" style="margin-left: 16px; font-size: 4.2rem;"></i>
+        <i class="fas fa-corn" style="margin-left: 16px;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION : NOS CÉRÉALES -->
+  <section class="section container">
+    <h2><i class="fas fa-grain" style="margin-right: 14px; color: var(--gold);"></i> Nos céréales phares</h2>
+    <div class="cereal-grid">
+      <!-- Carte 1 -->
+      <div class="cereal-card">
+        <div class="cereal-icon"><i class="fas fa-wheat-awn"></i></div>
+        <h3>Blé tendre</h3>
+        <p>Farine panifiable, riche en gluten. Idéal pour pains et pâtisseries.</p>
+        <span class="badge"><i class="fas fa-star" style="margin-right: 6px;"></i>Premium</span>
+      </div>
+      <!-- Carte 2 -->
+      <div class="cereal-card">
+        <div class="cereal-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Avoine</h3>
+        <p>Flocons savoureux, source de fibres et d'énergie durable.</p>
+        <span class="badge"><i class="fas fa-leaf"></i> Bio</span>
+      </div>
+      <!-- Carte 3 -->
+      <div class="cereal-card">
+        <div class="cereal-icon"><i class="fas fa-corn"></i></div>
+        <h3>Maïs</h3>
+        <p>Douceur et croquant, parfait pour les snacks et farines sans gluten.</p>
+        <span class="badge"><i class="fas fa-certificate"></i> Sans gluten</span>
+      </div>
+      <!-- Carte 4 -->
+      <div class="cereal-card">
+        <div class="cereal-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Orge</h3>
+        <p>Utilisée en brasserie et en alimentation animale, riche en nutriments.</p>
+        <span class="badge"><i class="fas fa-truck"></i> Disponible</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS -->
+  <div class="container">
+    <div class="engagement">
+      <div class="eng-item"><i class="fas fa-hand-holding-heart"></i> Agriculture responsable</div>
+      <div class="eng-item"><i class="fas fa-leaf"></i> 100% traçabilité</div>
+      <div class="eng-item"><i class="fas fa-recycle"></i> Emballages éco-conçus</div>
+      <div class="eng-item"><i class="fas fa-trophy"></i> Qualité certifiée</div>
+    </div>
+  </div>
+
+  <!-- À PROPOS (mini) -->
+  <div class="container">
+    <div class="about-box">
+      <div class="about-text">
+        <h2><span class="text-gold">GoldenGrains</span>, une histoire de passion</h2>
+        <p>Nous sommes une société familiale ancrée dans les plaines céréalières. Depuis 40 ans, nous sélectionnons avec soin chaque variété, en respectant les cycles naturels et en innovant pour offrir des céréales d'exception.</p>
+        <p style="margin-top: 14px;"><i class="fas fa-quote-left" style="color: var(--gold); margin-right: 8px;"></i> Le bon grain fait la bonne vie.</p>
+      </div>
+      <div class="about-stats">
+        <div><span class="stat">40+</span> <div class="stat-label">Années d'expertise</div></div>
+        <div><span class="stat">120</span> <div class="stat-label">Hectares cultivés</div></div>
+        <div><span class="stat">15</span> <div class="stat-label">Variétés céréalières</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>GoldenGrains</h4>
+          <p><i class="fas fa-map-pin" style="width: 20px;"></i> 42 Rue des Moissons, 75000 Paris</p>
+          <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+          <p><i class="fas fa-envelope"></i> contact@goldengrains.fr</p>
+        </div>
+        <div class="footer-col">
+          <h4>Nos céréales</h4>
+          <a href="#">Blé tendre</a>
+          <a href="#">Avoine</a>
+          <a href="#">Maïs</a>
+          <a href="#">Orge</a>
+        </div>
+        <div class="footer-col">
+          <h4>Engagements</h4>
+          <a href="#">Agriculture bio</a>
+          <a href="#">Circuits courts</a>
+          <a href="#">RSE</a>
+          <a href="#">Qualité</a>
+        </div>
+        <div class="footer-col">
+          <h4>Suivez-nous</h4>
+          <div class="footer-social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin"></i>
+          </div>
+          <p style="margin-top: 12px;">Newsletter</p>
+          <p style="font-size: 0.85rem; color: #8d846f;">Inscrivez-vous pour recevoir nos actualités.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 GoldenGrains – Société de céréales. Tous droits réservés.</p>
+        <p style="font-size: 0.8rem; margin-top: 6px; color: #7a715c;">Fièrement cultivé avec <i class="fas fa-heart" style="color: #d4a13e;"></i></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
